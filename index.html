@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROCK PAWS — 全世界都愛我</title>
+<style>
+:root{--gold:#e9bd78;--cream:#f5e8d4;--muted:#a99a87;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#05070d;color:var(--cream);font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#1b2435 0%,#0b101b 43%,#030509 100%)}
+.ambient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 78%,rgba(209,151,81,.13),transparent 36%),linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72));z-index:0}
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,5vw,76px);letter-spacing:.22em;font-size:12px;color:#d8c5a7}
+.brand{font-weight:800;color:#f4dfbd;letter-spacing:.32em}.edition{color:#9b8d7c;letter-spacing:.16em}
+main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 28px 48px;min-height:calc(100vh - 75px);display:flex;flex-direction:column;align-items:center}
+.intro{text-align:center;margin:12px 0 20px}.eyebrow{font-size:10px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}h1{font-size:clamp(25px,4vw,46px);font-weight:500;letter-spacing:.08em;margin:10px 0 5px}.sub{font-size:12px;color:#aa9c8b;letter-spacing:.2em}
+.stage{position:relative;width:min(100%,1100px);height:clamp(360px,52vw,590px);display:flex;justify-content:center;align-items:center;isolation:isolate}
+.screen-frame{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(78%,850px);aspect-ratio:16/9;background:#080b12;border:1px solid rgba(226,184,119,.35);box-shadow:0 0 45px rgba(218,164,91,.12),0 25px 80px #000;overflow:hidden;border-radius:4px}
+.screen-frame:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:7px solid rgba(5,7,12,.45);box-shadow:inset 0 0 60px #000}
+#ytplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen-caption{position:absolute;z-index:3;bottom:14px;left:18px;font-size:9px;letter-spacing:.3em;color:rgba(255,239,214,.65);text-shadow:0 1px 8px #000;pointer-events:none}
+.screen-glow{position:absolute;z-index:-1;top:2%;left:50%;transform:translateX(-50%);width:82%;height:70%;background:rgba(199,149,91,.12);filter:blur(70px)}
+.vinyl-wrap{position:absolute;z-index:4;top:43%;left:50%;transform:translate(-50%,-5%);width:clamp(260px,35vw,440px);aspect-ratio:1;filter:drop-shadow(0 24px 28px rgba(0,0,0,.75))}
+.vinyl{width:100%;height:100%;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#17191d 0 2px,#08090c 3px 5px,#202126 6px 7px,#090a0d 8px 10px);border:1px solid #35363a;box-shadow:inset 0 0 0 10px rgba(255,255,255,.018),inset 0 0 32px #000;animation:spin 5s linear infinite;animation-play-state:paused}
+.vinyl.playing{animation-play-state:running}
+.vinyl:before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 18px #000}
+.label-art{position:absolute;inset:29%;border-radius:50%;overflow:hidden;border:4px solid #c49b61;box-shadow:0 0 0 5px #111,0 0 25px rgba(222,172,104,.2);background:#24202a}
+.label-art img{width:100%;height:100%;object-fit:cover;display:block}
+.spindle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;background:#e8d1a9;border:2px solid #40301e;border-radius:50%;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.controls{position:relative;z-index:6;width:min(92%,700px);margin-top:5px;padding:20px 24px 22px;background:linear-gradient(135deg,rgba(26,29,36,.92),rgba(9,11,16,.94));border:1px solid rgba(214,174,116,.22);box-shadow:0 18px 50px rgba(0,0,0,.4);backdrop-filter:blur(14px)}
+.trackline{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:14px}.track-title{font-size:15px;letter-spacing:.08em}.track-meta{font-size:10px;color:#aa9b88;letter-spacing:.18em;margin-top:5px}.source{font-size:9px;color:var(--gold);letter-spacing:.2em;white-space:nowrap}
+.progress-row{display:flex;align-items:center;gap:10px;color:#988b7a;font-size:10px;font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--gold);cursor:pointer}#seek{flex:1;min-width:0}.buttons{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:17px}button{font:inherit;cursor:pointer;color:var(--cream);border:0;background:none}.transport{width:38px;height:38px;border:1px solid rgba(235,198,142,.35);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:15px}.play{width:52px;height:52px;background:var(--gold);color:#17110b;border-radius:50%;font-size:18px;box-shadow:0 0 25px rgba(221,171,101,.25)}.volume{display:flex;align-items:center;gap:9px;font-size:11px;color:#a99a87}#volume{width:82px}
+.footer{margin-top:24px;text-align:center;color:#766d62;font-size:9px;letter-spacing:.24em}
+.status{min-height:17px;margin-top:10px;text-align:center;font-size:10px;color:#c5a879;letter-spacing:.08em}
+.links{display:flex;justify-content:center;gap:20px;margin-top:13px;font-size:10px;letter-spacing:.12em}.links a{color:#bca17b;text-decoration:none;border-bottom:1px solid rgba(188,161,123,.35);padding-bottom:3px}
+@media(max-width:650px){header{padding:18px 18px}.edition{display:none}main{padding:0 14px 30px}.stage{height:390px}.screen-frame{width:94%;top:20px}.vinyl-wrap{width:min(72vw,310px);top:48%}.controls{padding:17px 15px}.volume{position:absolute;right:0;bottom:-32px}.buttons{margin-bottom:15px}.footer{margin-top:42px}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header><div class="brand">ROCK PAWS</div><div class="edition">THE LISTENING ROOM · VOL. 01</div></header>
+<main>
+  <div class="intro"><div class="eyebrow">A CINEMATIC VINYL EXPERIENCE</div><h1>全世界都愛我</h1><div class="sub">ROCK PAWS · K-POP ROCK</div></div>
+  <section class="stage" aria-label="音樂播放視覺">
+    <div class="screen-glow"></div>
+    <div class="screen-frame"><div id="ytplayer"></div><div class="screen-caption">OFFICIAL MUSIC VIDEO · NOW PLAYING</div></div>
+    <div class="vinyl-wrap"><div class="vinyl" id="vinyl"><div class="label-art"><img src="data:image/webp;base64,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" alt="Rock Paws 全世界都愛我封面視覺"></div><div class="spindle"></div></div></div>
+  </section>
+  <section class="controls">
+    <div class="trackline"><div><div class="track-title">全世界都愛我</div><div class="track-meta">V6 (EDIT) · REMASTERED</div></div><div class="source">AUDIO · YOUTUBE MV</div></div>
+    <div class="progress-row"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放進度"><span id="duration">0:00</span></div>
+    <div class="buttons">
+      <button class="transport" id="restart" title="重新播放">↺</button>
+      <button class="play" id="play" title="播放">▶</button>
+      <button class="transport" id="pause" title="暫停">Ⅱ</button>
+      <label class="volume">VOL <input id="volume" type="range" min="0" max="100" value="80" aria-label="音量"></label>
+    </div>
+    <div class="status" id="status">正在連接 YouTube 播放器…</div>
+    <div class="links"><a href="https://www.youtube.com/watch?v=0QNAoZZu5tA" target="_blank" rel="noopener">OPEN MV ON YOUTUBE ↗</a><a href="https://suno.com/s/GVpA4jZoqjowaVri" target="_blank" rel="noopener">SUNO TRACK ↗</a></div>
+  </section>
+  <div class="footer">ROCK PAWS · MUSIC IS THE UNIVERSE</div>
+</main>
+<script>
+let player, ready=false, dragging=false, timer=null;
+const $=id=>document.getElementById(id);
+const fmt=s=>{if(!Number.isFinite(s)||s<0)return "0:00";const m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+String(sec).padStart(2,"0")};
+function setStatus(t){$("status").textContent=t}
+function syncState(state){
+  const playing=state===YT.PlayerState.PLAYING;
+  $("vinyl").classList.toggle("playing",playing);
+  $("play").textContent=playing?"Ⅱ":"▶";
+  if(state===YT.PlayerState.PLAYING)setStatus("正在播放 · MV 畫面與聲音同步");
+  else if(state===YT.PlayerState.PAUSED)setStatus("已暫停");
+  else if(state===YT.PlayerState.ENDED){setStatus("播放完畢");$("vinyl").classList.remove("playing")}
+}
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player("ytplayer",{
+    width:"100%",height:"100%",videoId:"0QNAoZZu5tA",
+    playerVars:{playsinline:1,controls:0,rel:0,iv_load_policy:3,modestbranding:1,enablejsapi:1,origin:window.location.origin},
+    events:{onReady:e=>{ready=true;e.target.setVolume(80);setStatus("已就緒 · 按下播放，聲音將由 MV 提供");},
+    onStateChange:e=>syncState(e.data),
+    onError:e=>setStatus("YouTube 無法嵌入播放（錯誤 "+e.data+"）。請改由 YouTube 開啟。")}
+  });
+}
+function loadAPI(){const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag)}
+$("play").addEventListener("click",()=>{if(ready)player.playVideo();else setStatus("播放器仍在載入，請稍候…")});
+$("pause").addEventListener("click",()=>{if(ready)player.pauseVideo()});
+$("restart").addEventListener("click",()=>{if(ready){player.seekTo(0,true);player.playVideo()}});
+$("volume").addEventListener("input",e=>{if(ready)player.setVolume(Number(e.target.value))});
+$("seek").addEventListener("input",()=>{dragging=true});
+$("seek").addEventListener("change",e=>{if(ready){const d=player.getDuration();player.seekTo(d*Number(e.target.value)/1000,true)}dragging=false});
+timer=setInterval(()=>{if(!ready||!player||typeof player.getCurrentTime!=="function")return;const t=player.getCurrentTime(),d=player.getDuration();$("current").textContent=fmt(t);$("duration").textContent=fmt(d);if(d>0&&!dragging)$("seek").value=Math.round(t/d*1000)},500);
+loadAPI();
+</script>
+</body>
+</html>
